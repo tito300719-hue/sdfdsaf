@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homestuck</title>
+<style>
+  :root { color-scheme: light; }
+  html { overflow-y: scroll; }
+  body {
+    margin: 0;
+    background: #eeeeee;
+    color: #000;
+    font-family: "Courier New", Courier, monospace;
+    text-align: center;
+  }
+  #wrap { width: 650px; max-width: 100%; margin: 0 auto; padding: 10px 8px 40px; box-sizing: content-box; }
+  h1 { font-size: 26px; margin: 10px 0 14px; }
+
+  /* ÁREA DE IMAGEN: 650 x 450 px */
+  #panel {
+    width: 650px; height: 450px; max-width: 100%;
+    background: #fff;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  #panel img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  #panel .vacio { color: #999; font-size: 18px; }
+
+  #texto { margin: 36px 20px 0; font-size: 15px; line-height: 1.35; }
+  #texto p { margin: 0 0 16px; }
+
+  #nav { text-align: left; margin: 38px 0 0 26px; font-size: 26px; }
+  #nav a { color: #551a8b; cursor: pointer; text-decoration: underline; }
+  #nav a:hover { color: #000; }
+
+  #pie { margin-top: 44px; text-align: left; margin-left: 28px; font-size: 11px; font-weight: bold; }
+  #pie a { color: #0000ee; cursor: pointer; text-decoration: underline; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <h1 id="titulo">Homestuck</h1>
+  <div id="panel"></div>
+  <div id="texto"></div>
+  <div id="nav"></div>
+  <div id="pie">
+    <a id="guardar">Save Game</a> |
+    <a id="cargar">Load Game</a> |
+    <a id="borrar">Delete Game Data</a>
+  </div>
+</div>
+
+<script>
+
+const TITULO = "wen están balaceando en tu calle y tienes que quedarte escondido en tu casa porque así murió un tío mío: atrapado en casa";
+
+const PAGINAS = [
+  {
+    titulo: "wen están balaceando en tu calle y tienes que quedarte escondido en tu casa porque así murió un tío mío: atrapado en casa",
+    img: "pam.gif",
+    texto: [
+      "ALO SI",
+      "No solo hice una página sobre conejos obesos, sino también una para ti.",
+      "Pensé que te gustaría una página con este estilo, así que la hice aunque sea un tremendo larper jijiji lmao lol me meo"
+    ],
+    enlace: "hi tler"
+  },
+
+  {
+    titulo: "qe",
+    img: "go.gif",
+    texto: ["Tal vez no logré dibujar los personajes así bien homostuck como lo haces tú, entonces lo compensaré con gifs como ese de arriba wtf hermano que haces"],
+    enlace: "??????????????"
+  },
+  {
+    titulo: "para pam",
+    img: "pam2.gif",
+    texto: ["Pam, ¿alguna vez sentiste lo rápido que pasa la hora cuando no quieres que suceda?",
+    "Es esa la sensación que experimento cuando pasamos el rato juntos, si no fueras pam y fueras otra persona, me iría a ver furros sin ropa en mi casa.",
+  "Es absolutamente agradable, tranquilo y divertido a la vez, sumamente cómodo y desde el fondo de mi corazón te digo que eres una increíble persona."],
+    enlace: "gracias vro te voy a yapear mil soles ahora mismo"
+  },
+  {
+    titulo: "para sam",
+    img: "sam.gif",
+    texto: ["Sam maldito estas palabras son para ti",
+      "Me caga de risa la cara de ese perro, sobre todo cuando saca su lengua así tipo rosadita 😝😝, encima le ganó en moggeo a mi conejo vro como es eso",
+      "Lo mejor de ese perro es que es excesivamente guapo y lo sabe mostrando su looksmaxxing siempre que detecta una cámara.",
+  
+       "Lo peor es cuando se lame sus bolas mentira eso es lo mejor."
+    ],
+    enlace: "😏😏😏😏😏😏"
+  },
+  {
+    titulo: "descanza en paz andy",
+    img: "",
+    texto: ["Empecé a hacer esta página hace algunas semanas, quería que fuera lo más parecido a la página de homestuck, pero como para hilar ideas a veces soy medio uevon, soltaré cosas que recuerdo que me gustaron",
+      "ME ENCANTÓ CREAR A SON Y AL FRISK ESE FEO, ADORO JUGAR ROBLOX CONTIGO Y HACERTE DIBUJOS, STICKERS, PINTARTE ALGO O HABLARTE ES SIMPLEMENTE KADSGJADKSJJGSDKG VROOOOOOOOOO ES INCREIBLEMENTE AGRADABLE",
+      "GRACIASSSGRACIASSGRACIASPORLOSLLAVEROS",
+      "gracias por el floradinn está muy lindo me lo quiero comer pero recuerdo que no puedo porq yo solo como kaka y eso es oro"
+
+    ],
+    enlace: "vuela alto🕊"
+  },
+  {
+    titulo: "meeeee",
+    img: "",
+    texto: ["cuál es la versión corta del meee"],
+    enlace: "me"
+  },
+  {
+    titulo: "comejo",
+    img: "",
+    texto: ["Un comejo tenía un peso totalmente normal, se corría siempre que podía, y escuchaba canciones de josé josé mientras cargaba su celular que parecía siempre tener menos de 10% de batería."],
+    enlace: "maldito"
+  },
+  {
+    titulo: "comejo y gato",
+    img: "",
+    texto: ["Hasta que un día conoció a un gato, el comejo vio al gato y no pensó nada porque no pensaba, solo sentía que quería quedarse y así fue como engordo porq no hizo ejercicio y se volvió un obeso, pero no le molestaba, hasta se le veía más contento."],
+    enlace: "tuins"
+  },
+  {
+    titulo: "sobre el comejo",
+    img: "",
+    texto: [""],
+    enlace: ">"
+  },
+  {
+    titulo: "sobre ti",
+    img: "",
+    texto: ["Pienso que desde que empezamos a hablar, los días han sido únicos como cuadros en una gran pared, se sintieron como si hubiese algo nuevo por esperar cada día.",
+     "Antes de hablar contigo, llegaban a sentirse monótonos y aburridos, cambiaste eso y me hace sentir muy bien, a raiz de eso salía de mi casa con más ganas y no me importaba q me baleen por las noches. Realmente te quiero mucho, y lo he tratado de demostrar como puedo, aunque a veces siento que podría expresar mejor lo que siento, si no es con palabras encuentro la forma, porque entiendo que una persona como tú, a quién le he agarrado mucho cariño, es realmente dificil de encontrar."],
+    enlace: ">"
+  },
+  {
+    titulo: "una linda flor",
+    img: "",
+    texto: ["Eres absolutamente hermosa, me encanta verte siempre que puedo, de la forma más pura que hay, estoy muy enamorado de ti como no tienes idea, estoy completamente encantado con tu forma de ser, las cosas que se te ocurren, como puedes ser tan buena escuchando y a su vez tener una voz muy linda"],
+    enlace: ">"
+  },
+  {
+    titulo: "en medio de un gran pastizal",
+    img: "",
+    texto: ["Escribo esto con una enorme incertidumbre sobre lo que puedas pensar y sentir al leerlo, pienso en que te podría entristecer la posibilidad de que hablar ya no sea lo mismo, yo necesitaba decirtelo de alguna forma y la encontré."],
+    enlace: ">"
+  },
+  {
+    titulo: "que recordaré siempre",
+    img: "",
+    texto: ["Luego de leer lo anterior, realmente no quiero que te sientas presionada a responder algo sobre esto, he tenido oportunidades para decirte lo que siento por completo, y siendo honesto, no las aproveché por miedo a cambiar incómodamente un momento divertido por una confensión emocional.",
+      "Espero no haber mandado esto en un mal momento, y honestamente no quiero te sientas mal si es que mis sentimientos no son correspondidos, no es tu responsabilidad y puedo pasar por eso, así que no te preocupes por mí, me encantó ser tu amigo"
+    ],
+    enlace: "Hay una página más"
+  },
+  {
+    titulo: "ola pam",
+    img: "",
+    texto: ["Sea cuál sea el futuro de nuestra amistad, pam, realmente te quiero mucho, no sé cómo más decirlo, pero no me gustaría que la luz que hay en ti se apague, serás tú quién expiremente tu vida y encontrarás la mejor manera de hacerlo, gracias por leerlo hasta el final y gracias por ser mi amiga."],
+    enlace: ">"
+  },
+
+];
+/* ===================== FIN DE LA ZONA EDITABLE ===================== */
+
+const $ = id => document.getElementById(id);
+let actual = 0;
+
+function mostrar(n) {
+  n = Math.max(0, Math.min(PAGINAS.length - 1, n));
+  actual = n;
+  const p = PAGINAS[n];
+
+  $("titulo").textContent = p.titulo || TITULO;
+  document.title = p.titulo || TITULO;
+
+  const panel = $("panel");
+  panel.innerHTML = "";
+  if (p.img) {
+    const im = new Image();
+    im.alt = "";
+    im.src = p.img;
+    panel.appendChild(im);
+  } else {
+    panel.innerHTML = '<span class="vacio">650 × 450</span>';
+  }
+
+  $("texto").innerHTML = "";
+  (p.texto || []).forEach(t => {
+    const el = document.createElement("p");
+    el.textContent = t;
+    $("texto").appendChild(el);
+  });
+
+  const nav = $("nav");
+  nav.innerHTML = "";
+  if (p.enlace && n < PAGINAS.length - 1) {
+    nav.append("> ");
+    const a = document.createElement("a");
+    a.textContent = p.enlace;
+    a.onclick = () => ir(n + 1);
+    nav.appendChild(a);
+  }
+}
+
+function ir(n) {
+  location.hash = "#" + (n + 1);   // #1 = primera página
+  window.scrollTo(0, 0);
+}
+
+function desdeHash() {
+  const n = parseInt(location.hash.slice(1), 10);
+  mostrar(isNaN(n) ? 0 : n - 1);
+}
+window.addEventListener("hashchange", desdeHash);
+
+/* Guardar / cargar progreso (funciona al abrir el archivo en tu navegador) */
+const KEY = "homestuck_plantilla_pagina";
+$("guardar").onclick = () => { try { localStorage.setItem(KEY, actual); alert("Partida guardada."); } catch (e) {} };
+$("cargar").onclick  = () => { try { const v = localStorage.getItem(KEY); if (v !== null) ir(parseInt(v, 10)); } catch (e) {} };
+$("borrar").onclick  = () => { try { localStorage.removeItem(KEY); alert("Datos borrados."); } catch (e) {} };
+
+desdeHash();
+</script>
+</body>
+</html>
